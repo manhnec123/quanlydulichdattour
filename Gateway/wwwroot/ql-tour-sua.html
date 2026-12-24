@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soạn tour | Đặt tour du lịch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <p><a href="ql-tour.html">Về danh sách tour</a></p>
+    <div class="head">
+      <h1>Tour mới</h1>
+      <button id="publish" type="button" hidden>Mở bán</button>
+    </div>
+    <p id="publish-message" class="message" role="alert" hidden></p>
+    <p id="state" class="lead">Tour mới lưu ở trạng thái nháp, khách chưa thấy.</p>
+    <form id="tour" class="stack wide" novalidate>
+      <p class="message" role="alert" hidden></p>
+        <div class="field">
+          <label for="tour_name">Tên tour</label>
+          <input id="tour_name" name="tour_name" maxlength="200" aria-describedby="tour_name-error">
+          <small id="tour_name-error" class="error-text"></small>
+        </div>
+      <div class="pair">
+        <div class="field">
+          <label for="tour_code">Mã tour</label>
+          <input id="tour_code" name="tour_code" maxlength="20" autocapitalize="characters" aria-describedby="tour_code-hint tour_code-error">
+          <small id="tour_code-hint">Ví dụ: DN-HA-4N</small>
+          <small id="tour_code-error" class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="location">Địa điểm chính</label>
+          <input id="location" name="location" maxlength="150" aria-describedby="location-hint location-error">
+          <small id="location-hint">Ví dụ: Đà Nẵng</small>
+          <small id="location-error" class="error-text"></small>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="duration_days">Số ngày</label>
+          <input id="duration_days" name="duration_days" type="number" min="1" max="60" inputmode="numeric" aria-describedby="duration_days-error">
+          <small id="duration_days-error" class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="default_capacity">Số chỗ mặc định mỗi chuyến</label>
+          <input id="default_capacity" name="default_capacity" type="number" min="1" max="1000" inputmode="numeric" aria-describedby="default_capacity-error">
+          <small id="default_capacity-error" class="error-text"></small>
+        </div>
+      </div>
+        <div class="field">
+          <label for="description">Mô tả</label>
+          <textarea id="description" name="description" maxlength="5000" aria-describedby="description-error"></textarea>
+          <small id="description-error" class="error-text"></small>
+        </div>
+      <div class="pair">
+        <div class="field">
+          <label for="latitude">Vĩ độ (không bắt buộc)</label>
+          <input id="latitude" name="latitude" type="number" step="any" inputmode="decimal" aria-describedby="latitude-hint latitude-error">
+          <small id="latitude-hint">Có thể dán cả hai số sao chép từ Google Maps</small>
+          <small id="latitude-error" class="error-text"></small>
+        </div>
+        <div class="field">
+          <label for="longitude">Kinh độ (không bắt buộc)</label>
+          <input id="longitude" name="longitude" type="number" step="any" inputmode="decimal" aria-describedby="longitude-hint longitude-error">
+          <small id="longitude-hint">Ví dụ: 108.2022</small>
+          <small id="longitude-error" class="error-text"></small>
+        </div>
+      </div>
+        <div class="field">
+          <label for="file">Ảnh tour</label>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="file-hint file-error">
+          <small id="file-hint">JPG, PNG hoặc WEBP, mỗi ảnh tối đa 5 MB, tối đa 10 ảnh. Ảnh đầu tiên là ảnh bìa.</small>
+          <small id="file-error" class="error-text" role="alert"></small>
+          <ul id="images" class="images"></ul>
+        </div>
+      <label class="check"><input id="is_template" name="is_template" type="checkbox"> Tour mẫu, chỉ dùng để nhân bản</label>
+      <div class="actions"><button class="primary" type="submit">Lưu tour</button></div>
+    </form>
+
+    <section id="itinerary" hidden>
+      <h2 class="title">Lịch trình</h2>
+      <p id="day-count" class="lead"></p>
+      <p class="message" role="alert" hidden></p>
+      <ol class="days"></ol>
+      <div class="actions">
+        <button id="add-day" type="button">Thêm ngày</button>
+        <button id="save-itinerary" class="primary" type="button">Lưu lịch trình</button>
+      </div>
+    </section>
+
+    <section id="departures" hidden>
+      <h2 class="title">Ngày khởi hành và giá</h2>
+      <p id="departure-message" class="message" role="status" hidden></p>
+      <div class="table-box" tabindex="0" role="region" aria-label="Các chuyến của tour">
+        <table>
+          <thead><tr><th scope="col">Ngày đi</th><th scope="col">Ngày về</th><th scope="col">Đã đặt</th><th scope="col">Giá người lớn</th><th scope="col">Giá trẻ em</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3 id="departure-title">Thêm chuyến</h3>
+      <form class="stack wide" novalidate>
+        <p class="message" role="alert" hidden></p>
+        <div class="pair">
+          <div class="field">
+            <label for="start_date">Ngày đi</label>
+            <input id="start_date" name="start_date" type="date" aria-describedby="start_date-hint start_date-error">
+            <small id="start_date-hint">Ngày về tự tính theo số ngày của tour.</small>
+            <small id="start_date-error" class="error-text"></small>
+          </div>
+          <div class="field">
+            <label for="capacity">Số chỗ</label>
+            <input id="capacity" name="capacity" type="number" min="1" max="1000" inputmode="numeric" aria-describedby="capacity-error">
+            <small id="capacity-error" class="error-text"></small>
+          </div>
+          <div class="field">
+            <label for="adult_price">Giá người lớn (đồng)</label>
+            <input id="adult_price" name="adult_price" type="number" min="1000" step="1000" inputmode="numeric" aria-describedby="adult_price-hint adult_price-error">
+            <small id="adult_price-hint"></small>
+            <small id="adult_price-error" class="error-text"></small>
+          </div>
+          <div class="field">
+            <label for="child_price">Giá trẻ em (đồng)</label>
+            <input id="child_price" name="child_price" type="number" min="0" step="1000" inputmode="numeric" aria-describedby="child_price-hint child_price-error">
+            <small id="child_price-hint"></small>
+            <small id="child_price-error" class="error-text"></small>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Lưu chuyến</button>
+          <button id="cancel-edit" type="button" hidden>Bỏ sửa</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="js/tour-edit.js"></script>
+</body>
+</html>

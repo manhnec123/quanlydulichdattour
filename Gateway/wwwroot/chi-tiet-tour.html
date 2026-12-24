@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết tour | Đặt tour du lịch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <p><a id="back" href="index.html">Về trang tìm tour</a></p>
+    <p id="message" class="message" role="status">Đang tải tour…</p>
+    <article id="tour" hidden>
+      <h1></h1>
+      <p id="summary" class="lead"></p>
+      <div id="gallery" class="gallery"></div>
+      <p id="description" class="prose"></p>
+
+      <section>
+        <h2 class="title">Ngày khởi hành và giá</h2>
+        <p id="no-departure" class="message" hidden>Tour hiện chưa có chuyến nào nhận khách.</p>
+        <div id="departure-box" class="table-box" tabindex="0" role="region" aria-label="Ngày khởi hành và giá">
+          <table>
+            <thead><tr><th scope="col">Ngày đi</th><th scope="col">Ngày về</th><th scope="col">Người lớn</th><th scope="col">Trẻ em 2-11 tuổi</th><th scope="col">Còn chỗ</th><th scope="col">Đặt</th></tr></thead>
+            <tbody id="departures"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="title">Lịch trình</h2>
+        <ol id="days" class="plan"></ol>
+      </section>
+
+      <section id="map-section">
+        <h2 class="title">Bản đồ</h2>
+        <div id="map"></div>
+      </section>
+
+      <section>
+        <h2 class="title">Đánh giá</h2>
+        <ul id="reviews" class="reviews"></ul>
+      </section>
+    </article>
+  </main>
+  <script type="module" src="js/tour-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tour | Đặt tour du lịch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <div class="head">
+      <h1>Tour</h1>
+      <a class="button primary" href="ql-tour-sua.html">Thêm tour</a>
+    </div>
+    <form id="filter" class="row">
+      <div class="field"><label for="keyword">Tên, địa điểm hoặc mã</label><input id="keyword" name="keyword" type="search" maxlength="200"></div>
+      <div class="field"><label for="status">Trạng thái</label>
+        <select id="status" name="status">
+          <option value="">Tất cả</option>
+          <option value="Draft">Nháp</option>
+          <option value="Published">Đang mở bán</option>
+          <option value="Hidden">Đã ẩn</option>
+        </select>
+      </div>
+      <div class="field"><label for="kind">Loại</label>
+        <select id="kind" name="kind">
+          <option value="">Tất cả</option>
+          <option value="tour">Tour thường</option>
+          <option value="template">Tour mẫu</option>
+        </select>
+      </div>
+      <button type="submit">Tìm</button>
+    </form>
+    <p id="list-message" class="message" role="status" hidden></p>
+    <div class="table-box" tabindex="0" role="region" aria-label="Danh sách tour">
+      <table>
+        <thead><tr><th scope="col">Ảnh</th><th scope="col">Tour</th><th scope="col">Số ngày</th><th scope="col">Chuyến sắp đi</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager"></div>
+  </main>
+  <script type="module" src="js/tours.js"></script>
+</body>
+</html>

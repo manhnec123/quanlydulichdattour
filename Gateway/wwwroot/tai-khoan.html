@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản | Đặt tour du lịch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <h1>Quản lý tài khoản</h1>
+    <p class="lead">Khóa hoặc đổi vai trò thì người đó phải đăng nhập lại.</p>
+    <section>
+    <form id="filter" class="row">
+      <div class="field"><label for="search">Tên hoặc email</label><input id="search" name="search" type="search"></div>
+      <div class="field"><label for="role">Vai trò</label>
+        <select id="role" name="role">
+          <option value="">Tất cả</option>
+          <option value="Customer">Khách hàng</option>
+          <option value="Staff">Nhân viên</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+      <button type="submit">Tìm</button>
+    </form>
+    <p id="list-message" class="message" role="status" hidden></p>
+    <div class="table-box" tabindex="0" role="region" aria-label="Danh sách tài khoản">
+      <table>
+        <thead><tr><th scope="col">Họ tên</th><th scope="col">Email</th><th scope="col">Điện thoại</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Ngày tạo</th><th scope="col">Thao tác</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager"></div>
+    </section>
+    <section>
+    <h2 class="title">Tạo tài khoản nhân viên</h2>
+    <form id="create" class="stack" novalidate>
+      <p class="message" role="alert" hidden></p>
+      <div class="field">
+        <label for="full_name">Họ tên</label>
+        <input id="full_name" name="full_name" autocomplete="off" aria-describedby="full_name-error">
+        <small id="full_name-error" class="error-text"></small>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-error">
+        <small id="email-error" class="error-text"></small>
+      </div>
+      <div class="field">
+        <label for="phone">Số điện thoại (không bắt buộc)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="off" aria-describedby="phone-error">
+        <small id="phone-error" class="error-text"></small>
+      </div>
+      <div class="field">
+        <label for="password">Mật khẩu ban đầu</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint password-error">
+        <small id="password-hint">Từ 8 đến 64 ký tự. Nhân viên nên đổi sau lần đăng nhập đầu.</small>
+        <small id="password-error" class="error-text"></small>
+      </div>
+      <div class="field">
+        <label for="newRole">Vai trò</label>
+        <select id="newRole" name="role" aria-describedby="newRole-error">
+          <option value="Staff">Nhân viên</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <small id="newRole-error" class="error-text"></small>
+      </div>
+      <button class="primary" type="submit">Tạo tài khoản</button>
+    </form>
+    </section>
+  </main>
+  <script type="module" src="js/accounts.js"></script>
+</body>
+</html>

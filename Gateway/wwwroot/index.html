@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tìm tour | Đặt tour du lịch</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <main>
+    <h1>Bạn muốn đi đâu?</h1>
+    <form id="search" class="search" action="index.html" method="get">
+      <div class="field grow"><label for="keyword">Địa điểm hoặc tên tour</label><input id="keyword" name="tu-khoa" type="search" maxlength="200" placeholder="Ví dụ: Đà Nẵng"></div>
+      <div class="field"><label for="start_from">Đi từ ngày</label><input id="start_from" name="tu-ngay" type="date"></div>
+      <div class="field"><label for="price_from">Giá từ (đồng)</label><input id="price_from" name="gia-tu" type="number" min="0" step="any" inputmode="numeric"></div>
+      <div class="field"><label for="price_to">Đến (đồng)</label><input id="price_to" name="gia-den" type="number" min="0" step="any" inputmode="numeric"></div>
+      <div class="field"><label for="sort">Sắp xếp</label>
+        <select id="sort" name="sap-xep">
+          <option value="">Đi sớm nhất</option>
+          <option value="price_asc">Giá tăng dần</option>
+          <option value="price_desc">Giá giảm dần</option>
+        </select>
+      </div>
+      <button class="primary" type="submit">Tìm tour</button>
+      <a href="index.html">Xóa bộ lọc</a>
+    </form>
+    <p id="message" class="message" role="status">Đang tìm tour…</p>
+    <ul id="tours" class="grid tours"></ul>
+    <div class="pager" hidden></div>
+  </main>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
